@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf3ff">
+  <title>My Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar glass">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL PLANNER</p>
+        <h1>My Calendar</h1>
+        <p class="subtitle">毎日を、見やすく・自分らしく。</p>
+      </div>
+      <div class="header-actions">
+        <span id="saveStatus" class="save-status" role="status">保存済み</span>
+        <button id="themeToggle" class="icon-button" type="button" aria-label="ダークモード切替">🌙</button>
+      </div>
+    </header>
+
+    <section class="toolbar glass">
+      <div class="year-controls">
+        <button id="prevYear" class="secondary-button" type="button">‹</button>
+        <label class="year-label" for="yearInput">表示する年</label>
+        <input id="yearInput" type="number" min="1900" max="2100" value="2026">
+        <button id="nextYear" class="secondary-button" type="button">›</button>
+        <button id="thisYear" class="secondary-button" type="button">今年</button>
+      </div>
+      <div class="data-controls">
+        <button id="exportData" class="secondary-button" type="button">バックアップ保存</button>
+        <label class="secondary-button file-label" for="importFile">バックアップ読込</label>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+      </div>
+    </section>
+
+    <main>
+      <div class="section-heading">
+        <div>
+          <h2 id="calendarHeading">2026年</h2>
+          <p>祝日・六曜・月齢・予定をまとめて確認</p>
+        </div>
+        <div class="legend">
+          <span><i class="dot holiday"></i>祝日</span>
+          <span><i class="dot today"></i>今日</span>
+          <span><i class="dot event"></i>予定あり</span>
+        </div>
+      </div>
+      <section id="calendarGrid" class="calendar-grid" aria-label="年間カレンダー"></section>
+
+      <section class="bottom-grid">
+        <article class="panel glass">
+          <h3>🎂 誕生日リスト</h3>
+          <form id="birthdayForm" class="inline-form">
+            <input id="birthdayName" type="text" placeholder="名前" maxlength="40" required>
+            <input id="birthdayDate" type="date" required>
+            <button class="primary-button" type="submit">追加</button>
+          </form>
+          <ul id="birthdayList" class="simple-list"></ul>
+        </article>
+        <article class="panel glass">
+          <h3>⏳ カウントダウン</h3>
+          <form id="countdownForm" class="inline-form">
+            <input id="countdownTitle" type="text" placeholder="イベント名" maxlength="60" required>
+            <input id="countdownDate" type="date" required>
+            <button class="primary-button" type="submit">追加</button>
+          </form>
+          <ul id="countdownList" class="simple-list"></ul>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <span>My Calendar</span>
+      <span>データはこのブラウザー内に自動保存されます。</span>
+    </footer>
+  </div>
+
+  <dialog id="dayDialog" class="day-dialog">
+    <form id="dayForm" method="dialog">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">DAILY NOTE</p>
+          <h2 id="dialogDateTitle">日付</h2>
+        </div>
+        <button id="closeDialog" class="icon-button" type="button" aria-label="閉じる">✕</button>
+      </div>
+      <label for="eventTitle">予定・タイトル</label>
+      <input id="eventTitle" type="text" maxlength="80" placeholder="例：友達とランチ">
+      <label for="eventMemo">メモ</label>
+      <textarea id="eventMemo" rows="5" maxlength="1000" placeholder="この日のメモを入力..."></textarea>
+      <div id="dayInfo" class="day-info"></div>
+      <div class="dialog-actions">
+        <button id="deleteDay" class="danger-button" type="button">この日の予定を削除</button>
+        <button class="primary-button" type="submit" id="saveDay">保存する</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="holidays.js"></script>
+  <script src="rokuyo.js"></script>
+  <script src="moon.js"></script>
+  <script src="events.js"></script>
+  <script src="calendar.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

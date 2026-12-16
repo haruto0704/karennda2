@@ -1,0 +1,506 @@
+* { box-sizing: border-box; }
+:root {
+  font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+  color: #203653;
+  background: #edf5ff;
+  font-synthesis: none;
+  --blue: #438fe5;
+  --blue-dark: #2d659f;
+  --muted: #71849d;
+  --line: rgba(130, 164, 204, .22);
+  --glass: rgba(255,255,255,.78);
+}
+body {
+  margin: 0; min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(255,255,255,.98), transparent 34%),
+    radial-gradient(ellipse at 95% 12%, rgba(165,205,255,.48), transparent 33%),
+    linear-gradient(135deg, #eff6ff 0%, #dfedff 52%, #f6faff 100%);
+  transition: background .25s, color .25s;
+}
+button, input, textarea { font: inherit; }
+button, .file-label { cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, .file-label:focus-within {
+  outline: 3px solid rgba(67,143,229,.32); outline-offset: 2px;
+}
+.app-shell { width: min(1500px, 94%); margin: 0 auto; padding: 25px 0 22px; }
+.glass {
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 12px 34px rgba(60,105,160,.10);
+  backdrop-filter: blur(18px);
+}
+.topbar {
+  display:flex; justify-content:space-between; align-items:center; gap:20px;
+  padding: 24px 28px; border-radius: 24px;
+}
+.eyebrow { margin:0 0 5px; color:#6b91bd; font-size:.68rem; letter-spacing:.18em; font-weight:700; }
+h1 { margin:0; font-size:clamp(1.85rem,4vw,2.65rem); letter-spacing:.015em; line-height:1.2; }
+.subtitle { margin:7px 0 0; color:var(--muted); font-size:.88rem; }
+.header-actions, .year-controls, .data-controls { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.save-status {
+  display:inline-flex; align-items:center; gap:6px; padding:7px 11px;
+  border-radius:999px; background:#e8f7f0; color:#27815e; font-size:.74rem; font-weight:700;
+}
+.toolbar {
+  margin-top:15px; padding:15px 19px; border-radius:18px;
+  display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+}
+.year-controls { gap:8px; }
+.year-label { color:var(--muted); font-size:.78rem; margin-right:2px; }
+#yearInput {
+  width:104px; padding:10px 11px; border:1px solid #d4e2f3; border-radius:11px;
+  background:rgba(255,255,255,.9); color:inherit; font-weight:700; text-align:center;
+}
+button, .secondary-button, .file-label {
+  border:0; border-radius:11px; padding:10px 14px; transition:transform .15s, box-shadow .15s, background .15s;
+}
+button:hover, .file-label:hover { transform:translateY(-1px); }
+.secondary-button, .file-label {
+  background:#edf4fd; color:#3c628b; font-size:.8rem; font-weight:600;
+}
+.secondary-button:hover, .file-label:hover { background:#e0edfc; }
+.icon-button { width:42px; height:42px; padding:0; background:#edf4fd; color:#345b84; font-size:1.05rem; }
+.primary-button {
+  background:linear-gradient(135deg,#438fe5,#65b2ee); color:white; font-weight:700;
+  box-shadow:0 5px 13px rgba(67,143,229,.2);
+}
+.primary-button:hover { box-shadow:0 7px 17px rgba(67,143,229,.28); }
+.danger-button { background:#fff0f1; color:#b64c5b; font-size:.8rem; }
+.section-heading {
+  display:flex; justify-content:space-between; align-items:end; gap:16px;
+  margin:27px 4px 13px;
+}
+.section-heading h2 { margin:0; font-size:1.48rem; letter-spacing:.02em; }
+.section-heading p { margin:5px 0 0; color:var(--muted); font-size:.79rem; }
+.legend { display:flex; gap:13px; flex-wrap:wrap; color:#71849d; font-size:.72rem; }
+.legend span { display:flex; align-items:center; gap:6px; }
+.dot { width:8px; height:8px; border-radius:50%; display:inline-block; background:#9eb9d9; }
+.dot.holiday { background:#e77b8b; } .dot.today { background:#4c91e8; } .dot.event { background:#8b75d6; }
+.calendar-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+.month-card {
+  min-width:0; padding:16px 16px 13px; border-radius:19px;
+  transition:transform .18s, box-shadow .18s;
+}
+.month-card:hover { transform:translateY(-2px); box-shadow:0 16px 38px rgba(60,105,160,.14); }
+.month-title {
+  margin:0 0 11px; padding:0 2px 10px; border-bottom:1px solid var(--line);
+  font-size:.98rem; color:#355d89; display:flex; justify-content:space-between; align-items:center;
+}
+.month-title small { font-size:.68rem; color:#9aabc0; font-weight:500; }
+.month-table { width:100%; border-collapse:separate; border-spacing:2px 3px; table-layout:fixed; }
+.month-table th { color:#8b9eb5; font-size:.67rem; font-weight:700; padding:3px 0 6px; }
+.month-table th:first-child { color:#df7888; } .month-table th:last-child { color:#6399d1; }
+.month-table td { text-align:center; padding:0; height:49px; vertical-align:middle; }
+.day-button {
+  position:relative; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px;
+  width:100%; min-height:46px; padding:3px 1px; border-radius:10px;
+  background:transparent; color:#405672; font-size:.8rem;
+}
+.day-button:hover { background:#e6f1ff; }
+.day-button.other { visibility:hidden; pointer-events:none; }
+.day-button.sunday .day-number, .day-button.holiday .day-number { color:#dc687b; }
+.day-button.saturday .day-number { color:#528dca; }
+.day-button.today {
+  background:linear-gradient(145deg,#438fe5,#66afea); color:white;
+  box-shadow:0 4px 12px rgba(67,143,229,.25);
+}
+.day-button.today .day-number, .day-button.today .rokuyo, .day-button.today .mini-label { color:white; }
+.day-button.has-event { background:rgba(139,117,214,.09); }
+.day-button.has-event:hover { background:rgba(139,117,214,.17); }
+.day-button.today.has-event { background:linear-gradient(145deg,#438fe5,#66afea); }
+.day-button .day-number { font-weight:700; line-height:1.1; }
+.day-button .rokuyo { font-size:.53rem; color:#9aaabd; line-height:1; }
+.day-button .mini-label {
+  display:block; max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+  font-size:.48rem; line-height:1.1; color:#8a78c5;
+}
+.day-button.holiday .mini-label { color:#d77b88; }
+.bottom-grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:18px; }
+.panel { border-radius:19px; padding:19px; }
+.panel h3 { margin:0 0 14px; font-size:.98rem; }
+.inline-form { display:flex; gap:8px; flex-wrap:wrap; }
+.inline-form input {
+  min-width:0; flex:1 1 125px; border:1px solid #d7e3f1; border-radius:10px;
+  padding:10px 11px; background:rgba(255,255,255,.9); color:inherit; font-size:.82rem;
+}
+.simple-list { list-style:none; margin:12px 0 0; padding:0; display:grid; gap:7px; }
+.simple-list li {
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+  padding:9px 11px; background:rgba(232,242,255,.78); border:1px solid rgba(210,227,247,.55);
+  border-radius:10px; font-size:.79rem;
+}
+.simple-list li span { overflow-wrap:anywhere; }
+.simple-list button { padding:5px 8px; background:transparent; color:#c35e69; font-size:.72rem; flex:0 0 auto; }
+.empty { color:#91a1b5; font-size:.78rem; padding:8px 2px; }
+footer { display:flex; justify-content:space-between; gap:10px; padding:20px 5px 0; color:#8294aa; font-size:.7rem; }
+.day-dialog {
+  width:min(540px, calc(100% - 26px)); border:1px solid rgba(255,255,255,.9);
+  border-radius:22px; padding:25px; color:#203653; background:rgba(249,252,255,.98);
+  box-shadow:0 20px 70px rgba(25,55,90,.28);
+}
+.day-dialog::backdrop { background:rgba(32,54,82,.38); backdrop-filter:blur(5px); }
+.dialog-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+.dialog-header h2 { margin:0; font-size:1.35rem; }
+.day-dialog label { display:block; margin:14px 0 7px; font-size:.8rem; color:#61758f; font-weight:700; }
+.day-dialog input, .day-dialog textarea {
+  width:100%; border:1px solid #d6e2f0; border-radius:11px; padding:12px;
+  background:white; color:inherit; font-size:.88rem;
+}
+.day-dialog textarea { resize:vertical; line-height:1.7; }
+.day-info { margin-top:13px; padding:10px 12px; border-radius:10px; background:#edf5ff; color:#7187a2; font-size:.75rem; line-height:1.8; }
+.dialog-actions { display:flex; justify-content:space-between; gap:8px; margin-top:19px; flex-wrap:wrap; }
+.toast {
+  position:fixed; left:50%; bottom:22px; z-index:10; transform:translate(-50%,20px); opacity:0; pointer-events:none;
+  padding:11px 17px; border-radius:12px; color:white; background:#294b70;
+  box-shadow:0 8px 24px #294b7033; transition:.25s; font-size:.82rem;
+}
+.toast.show { opacity:1; transform:translate(-50%,0); }
+
+@media (min-width:1400px) { .calendar-grid { gap:17px; } .month-card { padding:18px; } }
+@media (max-width:1000px) { .calendar-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:650px) {
+  .app-shell { width:calc(100% - 20px); padding-top:10px; }
+  .topbar { padding:17px; align-items:flex-start; }
+  .header-actions { flex-direction:column-reverse; align-items:flex-end; }
+  .save-status { font-size:.65rem; padding:6px 8px; white-space:nowrap; }
+  .toolbar { padding:13px; }
+  .year-controls, .data-controls { width:100%; }
+  .data-controls > * { flex:1; text-align:center; }
+  .calendar-grid { grid-template-columns:1fr; gap:12px; }
+  .month-card { padding:15px; }
+  .month-table td { height:51px; }
+  .day-button { min-height:48px; }
+  .bottom-grid { grid-template-columns:1fr; }
+  .section-heading { align-items:flex-start; flex-direction:column; }
+  footer { flex-direction:column; }
+  .dialog-actions { flex-direction:column-reverse; }
+  .dialog-actions button { width:100%; }
+}
+body.dark {
+  color:#e4edfa;
+  background:radial-gradient(ellipse at 12% 5%,#263d5e,transparent 35%),linear-gradient(135deg,#101b2b,#172b45);
+  --glass:rgba(28,45,68,.82); --line:rgba(160,190,225,.15);
+}
+body.dark .glass { border-color:rgba(160,190,225,.13); box-shadow:0 12px 36px rgba(0,0,0,.17); }
+body.dark .subtitle, body.dark .section-heading p, body.dark .legend, body.dark footer, body.dark .year-label { color:#9fb2ca; }
+body.dark .save-status { background:#1e493d; color:#91dfbd; }
+body.dark .month-title { color:#b9d7fb; } body.dark .month-title small, body.dark .month-table th, body.dark .day-button .rokuyo { color:#849bb7; }
+body.dark .month-title { border-color:var(--line); }
+body.dark .day-button { color:#dce8f8; } body.dark .day-button:hover { background:#2b4565; }
+body.dark .day-button.today { background:linear-gradient(145deg,#347cc9,#438fcf); }
+body.dark .day-button.today .day-number, body.dark .day-button.today .rokuyo, body.dark .day-button.today .mini-label { color:white; }
+body.dark .day-button.has-event { background:rgba(159,139,229,.13); }
+body.dark .day-button.has-event:hover { background:rgba(159,139,229,.23); }
+body.dark .secondary-button, body.dark .file-label, body.dark .icon-button { background:#2b4565; color:#dce9f8; }
+body.dark #yearInput, body.dark .inline-form input { background:#1d3049; color:#e4edfa; border-color:#405977; }
+body.dark .simple-list li { background:#263d5b; border-color:#405977; } body.dark .empty { color:#91a6c0; }
+body.dark .day-dialog { background:#1c2e46; color:#e4edfa; border-color:#405977; }
+body.dark .day-dialog input, body.dark .day-dialog textarea { background:#14243a; color:#e4edfa; border-color:#405977; }
+body.dark .day-dialog label, body.dark .day-info { color:#a9bdd5; }
+body.dark .day-info { background:#263d5b; }
+body.dark .danger-button { background:#56323b; color:#ffc0c7; }
+
+/* 🎂 今日が誕生日の人 */
+.birthday-today {
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #ffd700 !important;
+    background: linear-gradient(
+        135deg,
+        #fff1a8,
+        #ffb6d9,
+        #c7b5ff
+    ) !important;
+    color: #5b267c !important;
+    box-shadow:
+        0 0 15px #ffd700,
+        0 0 30px #ff69b4,
+        0 0 45px rgba(255, 215, 0, 0.7);
+    animation: birthdayGlow 1.5s ease-in-out infinite alternate;
+    transform: scale(1.03);
+    z-index: 2;
+}
+
+.birthday-today::before {
+    content: "🎉 🎂 HAPPY BIRTHDAY! 🎂 🎉";
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 8px;
+    animation: birthdayBounce 1s ease-in-out infinite;
+}
+
+.birthday-today::after {
+    content: "✨ 🎊 ✨";
+    display: block;
+    text-align: center;
+    font-size: 22px;
+    margin-top: 8px;
+}
+
+@keyframes birthdayGlow {
+    from {
+        box-shadow: 0 0 10px #ffd700, 0 0 20px #ff69b4;
+    }
+    to {
+        box-shadow: 0 0 25px #ffd700, 0 0 45px #ff69b4;
+    }
+}
+
+@keyframes birthdayBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* =================================
+   誕生日リスト デザイン改善
+================================= */
+
+#birthdayList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+/* 通常の誕生日カード */
+#birthdayList .birthday-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid rgba(100, 170, 220, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 4px 14px rgba(60, 130, 180, 0.08);
+  transition: 0.25s ease;
+}
+
+#birthdayList .birthday-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(60, 130, 180, 0.16);
+}
+
+/* カード内部 */
+.birthday-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.birthday-date {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 65px;
+  min-height: 48px;
+  padding: 5px;
+  border-radius: 12px;
+  background: #e6f4ff;
+  color: #287bb5;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.birthday-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.birthday-name {
+  font-size: 16px;
+  color: #344b60;
+  overflow-wrap: anywhere;
+}
+
+.birthday-message {
+  font-size: 12px;
+  color: #8195a8;
+}
+
+/* 削除ボタン */
+.birthday-delete {
+  border: none;
+  border-radius: 9px;
+  padding: 8px 12px;
+  background: #f1f3f6;
+  color: #75808d;
+  cursor: pointer;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.birthday-delete:hover {
+  background: #ffe2e2;
+  color: #d94b4b;
+}
+
+/* =================================
+   今日が誕生日の特別カード
+================================= */
+
+#birthdayList .birthday-today {
+  position: relative;
+  padding: 19px 15px;
+  border: 2px solid #ffb2d0;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    120deg,
+    #fff0f6,
+    #ffe0ed,
+    #fff4d8
+  );
+
+  box-shadow:
+    0 0 12px rgba(255, 105, 180, 0.25),
+    0 0 24px rgba(255, 215, 0, 0.2);
+
+  animation: birthdayGlow 2s ease-in-out infinite alternate;
+}
+
+#birthdayList .birthday-today .birthday-date {
+  background: linear-gradient(135deg, #ff85b4, #ffbf87);
+  color: white;
+}
+
+#birthdayList .birthday-today .birthday-name {
+  color: #c53f83;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+#birthdayList .birthday-today .birthday-message {
+  color: #d14b8b;
+  font-weight: bold;
+}
+
+.birthday-today-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ff70a9, #ffb66d);
+  color: white;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+#birthdayList .birthday-today .birthday-delete {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* 光るアニメーション */
+@keyframes birthdayGlow {
+  from {
+    box-shadow:
+      0 0 8px rgba(255, 105, 180, 0.2),
+      0 0 15px rgba(255, 215, 0, 0.15);
+  }
+
+  to {
+    box-shadow:
+      0 0 18px rgba(255, 105, 180, 0.4),
+      0 0 30px rgba(255, 215, 0, 0.35);
+  }
+}
+
+/* =================================
+   ダークモード
+================================= */
+
+body.dark #birthdayList .birthday-card {
+  background: rgba(40, 55, 75, 0.85);
+  border-color: rgba(140, 180, 220, 0.2);
+}
+
+body.dark #birthdayList .birthday-name {
+  color: #e3edfa;
+}
+
+body.dark #birthdayList .birthday-date {
+  background: #304b68;
+  color: #b8e0ff;
+}
+
+body.dark #birthdayList .birthday-message {
+  color: #b1c2d6;
+}
+
+body.dark #birthdayList .birthday-today {
+  background: linear-gradient(
+    120deg,
+    #57334e,
+    #493b5b,
+    #66513d
+  );
+  border-color: #ff9dc7;
+}
+
+body.dark #birthdayList .birthday-today .birthday-name {
+  color: #ffc1dd;
+}
+
+body.dark #birthdayList .birthday-today .birthday-message {
+  color: #ffc5df;
+}
+
+body.dark #birthdayList .birthday-today .birthday-date {
+  background: linear-gradient(135deg, #b84d83, #bd8252);
+  color: white;
+}
+
+body.dark #birthdayList .birthday-delete {
+  background: #34465c;
+  color: #d6e4f5;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 480px) {
+  #birthdayList .birthday-card {
+    padding: 12px 9px;
+    gap: 6px;
+  }
+
+  .birthday-content {
+    gap: 9px;
+  }
+
+  .birthday-date {
+    min-width: 55px;
+    min-height: 42px;
+    font-size: 13px;
+  }
+
+  #birthdayList .birthday-today .birthday-name {
+    font-size: 16px;
+  }
+
+  .birthday-today-badge {
+    font-size: 9px;
+    padding: 4px 6px;
+  }
+
+  .birthday-delete {
+    padding: 7px 8px;
+  }
+}
+
+/* 動きを抑える設定にも対応 */
+@media (prefers-reduced-motion: reduce) {
+  #birthdayList .birthday-today {
+    animation: none;
+  }
+}
