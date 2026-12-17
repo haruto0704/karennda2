@@ -40,15 +40,30 @@ const Calendar = (() => {
             if (wd===6) button.classList.add("saturday");
             if (holiday) button.classList.add("holiday");
             if (dateKey===today) button.classList.add("today");
-            if (event.title || event.memo) button.classList.add("has-event");
+            if (event.title || event.memo) {
+              button.classList.add("has-event");
+
+              const categoryClass = {
+                "学校": "category-school",
+                "運動": "category-sport",
+                "プライベート": "category-private",
+                "重要": "category-important",
+                "その他": "category-other"
+              };
+
+              button.classList.add(
+                categoryClass[event.category || "その他"]
+            );
+          }
             const number=document.createElement("span"); number.className="day-number"; number.textContent=day;
             const rokuyo=document.createElement("span"); rokuyo.className="rokuyo"; rokuyo.textContent=Rokuyo.get(date);
             button.append(number,rokuyo);
             const labelText = event.title || holiday || "";
+
             if (labelText) {
-              const label=document.createElement("span");
-              label.className="mini-label";
-              label.textContent=labelText;
+              const label = document.createElement("span");
+              label.className = "mini-label";
+              label.textContent = labelText;
               button.appendChild(label);
             }
             const moon=Moon.get(date);

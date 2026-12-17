@@ -588,3 +588,76 @@ body.dark .day-dialog textarea {
   color: #e4edfa;
   border-color: #405977;
 }
+/* =================================
+   予定カテゴリー機能
+================================= */
+
+/* カテゴリー選択欄 */
+#eventCategory {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d6e2f0;
+  border-radius: 11px;
+  background: white;
+  color: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+/* カレンダーのカテゴリー色 */
+.day-button.category-school .mini-label {
+  color: #438fe5;
+}
+
+.day-button.category-sport .mini-label {
+  color: #279b72;
+}
+
+.day-button.category-private .mini-label {
+  color: #9270d6;
+}
+
+.day-button.category-important .mini-label {
+  color: #df6575;
+}
+
+.day-button.category-other .mini-label {
+  color: #8b91a0;
+}
+
+/* カテゴリー別の背景 */
+.day-button.category-school.has-event {
+  background: rgba(67, 143, 229, 0.10);
+}
+
+.day-button.category-sport.has-event {
+  background: rgba(39, 155, 114, 0.10);
+}
+
+.day-button.category-private.has-event {
+  background: rgba(146, 112, 214, 0.10);
+}
+
+.day-button.category-important.has-event {
+  background: rgba(223, 101, 117, 0.10);
+}
+
+.day-button.category-other.has-event {
+  background: rgba(139, 145, 160, 0.10);
+}
+
+/* 今日の日付の背景を優先 */
+.day-button.today.has-event {
+  background: linear-gradient(145deg, #438fe5, #66afea);
+}
+
+.day-button.today .mini-label {
+  color: white !important;
+}
+
+/* ダークモード */
+body.dark #eventCategory {
+  background: #14243a;
+  color: #e4edfa;
+  border-color: #405977;
+}

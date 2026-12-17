@@ -34,6 +34,8 @@ document.addEventListener("DOMContentLoaded", () => {
     `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
 
   $("eventTitle").value = item.title;
+  $("eventCategory").value = item.category || "その他";
+  $("eventMemo").value = item.memo;
 
   const memo = $("eventMemo");
   memo.value = item.memo;
@@ -215,8 +217,13 @@ function renderLists() {
   });
   $("closeDialog").addEventListener("click",()=>$("dayDialog").close());
   $("deleteDay").addEventListener("click",()=>{
-    if (!selectedDate) return;
-    Events.removeDay(selectedDate); $("dayDialog").close(); render(); toast("この日の予定を削除しました");
+    if (selectedDate) {
+  Events.setDay(selectedDate, {
+    title: $("eventTitle").value,
+    category: $("eventCategory").value,
+    memo: $("eventMemo").value
+  });
+}
   });
   $("birthdayForm").addEventListener("submit",event=>{
     event.preventDefault();

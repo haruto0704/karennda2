@@ -19,7 +19,11 @@ const Events = (() => {
         if (validDate(date) && item && typeof item === "object") {
           result.days[date] = {
             title: String(item.title || "").slice(0,80),
-            memo: String(item.memo || "").slice(0,10000)
+            memo: String(item.memo || "").slice(0,1000),
+            category: ["学校", "運動", "プライベート", "重要", "その他"]
+              .includes(item.category)
+                ? item.category
+                : "その他"
           };
         }
       }
@@ -55,15 +59,37 @@ const Events = (() => {
       onChange("error");
     }
   }
-  function getDay(date) { return data.days[date] || { title:"", memo:"" }; }
+  function getDay(date) {return data.days[date] || {title: "",memo: "",category: "その他"};}
   function setDay(date, value) {
-    if (!validDate(date)) return;
-    const title = String(value.title || "").trim();
-    const memo = String(value.memo || "").trim();
-    if (!title && !memo) delete data.days[date];
-    else data.days[date] = { title, memo };
-    save();
+  if (!validDate(date)) return;
+
+  const title = String(value.title || "").trim();
+  const memo = String(value.memo || "").trim();
+
+  const categories = [
+    "学校",
+    "運動",
+    "プライベート",
+    "重要",
+    "その他"
+  ];
+
+  const category = categories.includes(value.category)
+    ? value.category
+    : "その他";
+
+  if (!title && !memo) {
+    delete data.days[date];
+  } else {
+    data.days[date] = {
+      title,
+      memo,
+      category
+    };
   }
+
+  save();
+}
   function removeDay(date) { delete data.days[date]; save(); }
   function list(type) { return [...data[type]]; }
   function add(type, item) {

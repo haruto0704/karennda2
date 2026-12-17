@@ -93,7 +93,16 @@
       </div>
       <label for="eventTitle">予定・タイトル</label>
       <input id="eventTitle" type="text" maxlength="80" placeholder="例：友達とランチ">
-      <label for="eventMemo">メモ</label>
+      <label for="eventCategory">カテゴリー</label>
+      <select id="eventCategory">
+      <option value="学校">📚 学校</option>
+      <option value="運動">🏋️ 運動</option>
+      <option value="プライベート">🌟 プライベート</option>
+      <option value="重要">🔴 重要</option>
+      <option value="その他" selected>📌 その他</option>
+</select>
+
+<label for="eventMemo">メモ</label>
       <textarea id="eventMemo"rows="10"maxlength="10000"placeholder="この日のメモを入力..."></textarea>
       <div id="dayInfo" class="day-info"></div>
       <div class="dialog-actions">
