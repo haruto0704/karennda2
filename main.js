@@ -24,15 +24,51 @@ document.addEventListener("DOMContentLoaded", () => {
     $("calendarHeading").textContent=`${year}年`;
     Calendar.render(year,calendarGrid,openDay);
   }
-  function openDay(dateKey,date,holiday) {
-    selectedDate=dateKey;
-    const item=Events.getDay(dateKey), moon=Moon.get(date);
-    $("dialogDateTitle").textContent=`${date.getFullYear()}年${date.getMonth()+1}月${date.getDate()}日`;
-    $("eventTitle").value=item.title;
-    $("eventMemo").value=item.memo;
-    $("dayInfo").textContent=[holiday || "",`六曜：${Rokuyo.get(date)}`,`${moon.phase}（月齢 ${moon.age}）`].filter(Boolean).join("　｜　");
-    $("dayDialog").showModal();
-  }
+  function openDay(dateKey, date, holiday) {
+  selectedDate = dateKey;
+
+  const item = Events.getDay(dateKey);
+  const moon = Moon.get(date);
+
+  $("dialogDateTitle").textContent =
+    `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`;
+
+  $("eventTitle").value = item.title;
+
+  const memo = $("eventMemo");
+  memo.value = item.memo;
+
+  // メモの長さに合わせて入力欄を自動調整
+  resizeMemo();
+
+  $("dayInfo").textContent = [
+    holiday || "",
+    `六曜：${Rokuyo.get(date)}`,
+    `${moon.phase}（月齢 ${moon.age}）`
+  ].filter(Boolean).join("　｜　");
+
+  $("dayDialog").showModal();
+
+  // ダイアログ表示後にも高さを調整
+  requestAnimationFrame(resizeMemo);
+}
+
+// 長文メモの入力欄を自動調整する
+function resizeMemo() {
+  const memo = $("eventMemo");
+
+  if (!memo) return;
+
+  memo.style.height = "auto";
+
+  const maxHeight = window.innerHeight * 0.55;
+
+  memo.style.height =
+    Math.min(memo.scrollHeight, maxHeight) + "px";
+}
+
+// 入力するたびに高さを調整
+$("eventMemo").addEventListener("input", resizeMemo);
   
 function renderLists() {
   const birthdayList = $("birthdayList");

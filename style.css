@@ -135,20 +135,76 @@ button:hover, .file-label:hover { transform:translateY(-1px); }
 .empty { color:#91a1b5; font-size:.78rem; padding:8px 2px; }
 footer { display:flex; justify-content:space-between; gap:10px; padding:20px 5px 0; color:#8294aa; font-size:.7rem; }
 .day-dialog {
-  width:min(540px, calc(100% - 26px)); border:1px solid rgba(255,255,255,.9);
-  border-radius:22px; padding:25px; color:#203653; background:rgba(249,252,255,.98);
-  box-shadow:0 20px 70px rgba(25,55,90,.28);
+  width: min(760px, calc(100% - 26px));
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 22px;
+  padding: 25px;
+
+  color: #203653;
+  background: rgba(249,252,255,.98);
+  box-shadow: 0 20px 70px rgba(25,55,90,.28);
 }
-.day-dialog::backdrop { background:rgba(32,54,82,.38); backdrop-filter:blur(5px); }
-.dialog-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
-.dialog-header h2 { margin:0; font-size:1.35rem; }
-.day-dialog label { display:block; margin:14px 0 7px; font-size:.8rem; color:#61758f; font-weight:700; }
-.day-dialog input, .day-dialog textarea {
-  width:100%; border:1px solid #d6e2f0; border-radius:11px; padding:12px;
-  background:white; color:inherit; font-size:.88rem;
+
+.day-dialog::backdrop {
+  background: rgba(32,54,82,.38);
+  backdrop-filter: blur(5px);
 }
-.day-dialog textarea { resize:vertical; line-height:1.7; }
-.day-info { margin-top:13px; padding:10px 12px; border-radius:10px; background:#edf5ff; color:#7187a2; font-size:.75rem; line-height:1.8; }
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.day-dialog label {
+  display: block;
+  margin: 14px 0 7px;
+  font-size: .8rem;
+  color: #61758f;
+  font-weight: 700;
+}
+
+.day-dialog input,
+.day-dialog textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d6e2f0;
+  border-radius: 11px;
+  padding: 12px;
+  background: white;
+  color: inherit;
+  font-size: .88rem;
+}
+
+.day-dialog textarea {
+  min-height: 220px;
+  max-height: 55vh;
+  resize: vertical;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+}
+
+.day-info {
+  margin-top: 13px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #edf5ff;
+  color: #7187a2;
+  font-size: .75rem;
+  line-height: 1.8;
+}
 .dialog-actions { display:flex; justify-content:space-between; gap:8px; margin-top:19px; flex-wrap:wrap; }
 .toast {
   position:fixed; left:50%; bottom:22px; z-index:10; transform:translate(-50%,20px); opacity:0; pointer-events:none;
@@ -503,4 +559,32 @@ body.dark #birthdayList .birthday-delete {
   #birthdayList .birthday-today {
     animation: none;
   }
+}
+/* 長文メモ対応：スマートフォン */
+@media (max-width: 650px) {
+  .day-dialog {
+    width: calc(100% - 20px);
+    max-height: 92vh;
+    padding: 18px;
+  }
+
+  .day-dialog textarea {
+    min-height: 200px;
+    max-height: 50vh;
+    font-size: 16px;
+  }
+}
+
+/* ダークモード */
+body.dark .day-dialog {
+  background: #1c2e46;
+  color: #e4edfa;
+  border-color: #405977;
+}
+
+body.dark .day-dialog input,
+body.dark .day-dialog textarea {
+  background: #14243a;
+  color: #e4edfa;
+  border-color: #405977;
 }

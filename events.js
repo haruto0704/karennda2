@@ -19,7 +19,7 @@ const Events = (() => {
         if (validDate(date) && item && typeof item === "object") {
           result.days[date] = {
             title: String(item.title || "").slice(0,80),
-            memo: String(item.memo || "").slice(0,1000)
+            memo: String(item.memo || "").slice(0,10000)
           };
         }
       }
